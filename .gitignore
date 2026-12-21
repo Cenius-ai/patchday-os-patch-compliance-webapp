@@ -1,0 +1,26 @@
+# Build output
+build/
+out/
+target/
+.gradle/
+*.class
+
+# Vendored dependency jars ARE part of the repository (the build is offline) — keep them.
+!libs/**
+!libs/*.jar
+!libs/**/*.jar
+
+# Local runtime state — the seeded H2 database and the generated session key
+data/
+*.mv.db
+*.trace.db
+
+# Local configuration and secrets
+.env
+*.log
+
+# Editor / OS noise
+.idea/
+*.iml
+.vscode/
+.DS_Store

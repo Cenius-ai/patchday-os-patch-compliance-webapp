@@ -1,0 +1,49 @@
+micronaut:
+  application:
+    name: patchday
+  server:
+    host: 0.0.0.0
+    port: ${PORT:8080}
+    max-request-size: 1MB
+  router:
+    static-resources:
+      default:
+        enabled: true
+        mapping: /**
+        paths: classpath:public
+    versioning:
+      enabled: false
+
+datasources:
+  default:
+    url: "jdbc:h2:file:./data/patchday;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE"
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    dialect: H2
+    maximum-pool-size: 8
+    minimum-idle: 1
+
+jpa:
+  default:
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+        format_sql: false
+        show_sql: false
+        jdbc:
+          time_zone: UTC
+
+patchday:
+  security:
+    cookie-name: patchday_session
+    cookie-secure: ${PATCHDAY_COOKIE_SECURE:false}
+    token-ttl-hours: 12
+    seed-demo-data: true
+
+logger:
+  levels:
+    root: INFO
+    dev.patchday: INFO
+    org.hibernate.SQL: WARN
